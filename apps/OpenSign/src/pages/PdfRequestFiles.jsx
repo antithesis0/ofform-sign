@@ -919,6 +919,7 @@ function PdfRequestFiles(
                             : mailTemplate(mailparam).subject,
                           from:
                             pdfDetails?.[0]?.SenderName ||
+                            senderName ||
                             senderEmail,
                           html: replaceVar?.body
                             ? replaceVar?.body
