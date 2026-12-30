@@ -5,7 +5,13 @@ import { serverAppId } from '../../../Utils.js';
 
 // === Configuration ===
 const serverHost = new URL(process.env.SERVER_URL).hostname;
-const LOCAL_HOSTS = ['localhost', '127.0.0.1', serverHost];
+// Older documents carry the previous file host, see getSignedUrl.js.
+const legacyHosts = (process.env.LEGACY_FILE_ORIGINS || '')
+  .split(',')
+  .map(o => o.trim())
+  .filter(Boolean)
+  .map(o => new URL(o).hostname);
+const LOCAL_HOSTS = ['localhost', '127.0.0.1', serverHost, ...legacyHosts];
 const CONCURRENCY_LIMIT = 5;
 
 // === S3 Client Setup ===

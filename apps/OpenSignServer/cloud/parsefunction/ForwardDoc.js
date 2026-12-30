@@ -1,5 +1,6 @@
 import { appName } from '../../Utils.js';
 import { swurvEmailShell } from '../../swurvEmail.js';
+import { documentLinks } from '../../documentLinks.js';
 import sendMailWithAttachment from './sendMailWithAttachment.js';
 
 export default async function forwardDoc(request) {
@@ -34,12 +35,16 @@ export default async function forwardDoc(request) {
       const senderName = _docRes?.SenderName || _docRes?.ExtUserPtr?.Name;
 
       try {
+        const { cta, linksHtml } = documentLinks({
+          signedUrl: _docRes?.SignedUrl,
+          certificateUrl: _docRes?.CertificateUrl,
+        });
         let mailRes;
         for (let i = 0; i < recipients.length; i++) {
           let params = {
             extUserId: extUserId,
             pdfName: docName,
-            url: _docRes?.SignedUrl || '',
+            docId: docId,
             recipient: recipients[i],
             subject: `${senderName} has signed the doc - ${docName}`,
             replyto: replyTo || '',
@@ -47,7 +52,9 @@ export default async function forwardDoc(request) {
             html: swurvEmailShell({
               title: 'Document copy',
               bodyHtml:
-                `<p style="margin:0">A copy of <strong style="color:#111111">${docName}</strong> is attached to this email.</p>`,
+                `<p style="margin:0">${senderName} sent you a copy of <strong style="color:#111111">${docName}</strong>.</p>` +
+                linksHtml,
+              cta,
               footerHtml:
                 `This is an automated email from ${TenantAppName}. For any questions about this email, ` +
                 `please contact hello@ofform.app directly.`,

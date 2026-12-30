@@ -169,6 +169,21 @@ export function presignedlocalUrl(signedUrl, expirationTimeInSeconds) {
   }
 }
 
+// Files are served on SERVER_URL's host. Documents stored before that host changed still carry the old one
+// (LEGACY_FILE_ORIGINS, comma-separated), so a token for either host opens the same path.
+function sameFile(tokenUrl, requestedUrl) {
+  if (tokenUrl === requestedUrl) return true;
+  const legacy = (process.env.LEGACY_FILE_ORIGINS || '').split(',').map(o => o.trim()).filter(Boolean);
+  try {
+    const a = new URL(tokenUrl);
+    const b = new URL(requestedUrl);
+    const current = new URL(process.env.SERVER_URL).origin;
+    return b.origin === current && legacy.includes(a.origin) && a.pathname === b.pathname;
+  } catch {
+    return false;
+  }
+}
+
 // Function to validate the signed URL
 export async function validateSignedLocalUrl(signedUrl) {
   const urlParams = new URLSearchParams(signedUrl.split('?')[1]);
@@ -182,7 +197,7 @@ export async function validateSignedLocalUrl(signedUrl) {
     const decoded = jwt.verify(token, secretKey);
     // Check if the file URL in the JWT matches the requested file URL
     const fileUrl = signedUrl.split('?')[0];
-    if (decoded.fileUrl !== fileUrl) {
+    if (!sameFile(decoded.fileUrl, fileUrl)) {
       throw new Error('Invalid file URL in token.');
     }
     // If the token is valid and not expired, return the file URL

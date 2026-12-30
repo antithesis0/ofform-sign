@@ -249,7 +249,7 @@ const getCompletionEmail = (
         },
         props: {
           contents:
-            'All parties have successfully signed the document "<b>{{document_title}}</b>". Kindly download the document from the attachment.'
+            'All parties have successfully signed the document "<b>{{document_title}}</b>". Download links are added below this message.'
         }
       }
     }

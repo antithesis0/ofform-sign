@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { swurvEmailShell } from '../../../swurvEmail.js';
+import { documentLinks } from '../../../documentLinks.js';
 import { createHash } from 'node:crypto';
 import axios from 'axios';
 import { PDFDocument } from 'pdf-lib';
@@ -16,7 +17,7 @@ import { pdflibAddPlaceholder } from '@signpdf/placeholder-pdf-lib';
 import { Placeholder } from './Placeholder.js';
 import { SignPdf } from '@signpdf/signpdf';
 import { P12Signer } from '@signpdf/signer-p12';
-import { buildDownloadFilename, parseUploadFile } from '../../../utils/fileUtils.js';
+import { parseUploadFile } from '../../../utils/fileUtils.js';
 import sendMailWithAttachment from '../sendMailWithAttachment.js';
 import sendSystemMail from '../sendSystemMail.js';
 import {
@@ -196,8 +197,11 @@ async function sendNotifyMail(doc, signUser, mailProvider, publicUrl) {
 
 // `sendCompletedMail` is used to send copy of completed document mail
 async function sendCompletedMail(obj) {
-  const url = obj.doc?.SignedUrl;
   const doc = obj.doc;
+  const { cta, linksHtml } = documentLinks({
+    signedUrl: doc?.SignedUrl,
+    certificateUrl: obj.certificateUrl,
+  });
   const sender = obj.doc.ExtUserPtr;
   const pdfName = doc.Name;
   const TenantAppName = appName;
@@ -217,7 +221,9 @@ async function sendCompletedMail(obj) {
     title: 'Signed by all parties',
     bodyHtml:
       `<p style="margin:0">All parties have signed <strong style="color:#111111">${pdfName}</strong>. ` +
-      `The completed document is attached to this email.</p>`,
+      `Download your copy below.</p>` +
+      linksHtml,
+    cta,
     footerHtml:
       `This is an automated email from ${TenantAppName}. For any questions about this email, ` +
       `please contact hello@ofform.app directly.`,
@@ -271,21 +277,18 @@ async function sendCompletedMail(obj) {
     };
     const replaceVar = replaceMailVaribles(subject, body, variables);
     subject = replaceVar.subject;
-    body = replaceVar.body;
+    // A custom template has no link of its own, so always add ours.
+    body =
+      replaceVar.body +
+      `<p><a href="${cta.url}" target="_blank" rel="noopener noreferrer">${cta.text}</a></p>` +
+      linksHtml;
   }
   const Bcc = doc?.Bcc?.length > 0 ? doc.Bcc.map(x => x.Email) : [];
   const Cc = doc?.Cc?.length > 0 ? doc.Cc.map(x => x.Email) : [];
   const updatedBcc = doc?.SenderMail ? [...Bcc, doc?.SenderMail] : Bcc;
-  const formatId = doc?.ExtUserPtr?.DownloadFilenameFormat;
-  const filename = pdfName?.length > 100 ? pdfName?.slice(0, 100) : pdfName;
-  const docName = buildDownloadFilename(formatId, {
-    docName: filename,
-    email: doc?.ExtUserPtr?.Email,
-    isSigned: true,
-  });
   const params = {
     extUserId: sender.objectId,
-    url: url,
+    docId: doc.objectId,
     from: doc?.SenderName || TenantAppName,
     replyto: doc?.SenderMail || doc?.ExtUserPtr?.Email || '',
     recipient: recipient,
@@ -295,22 +298,12 @@ async function sendCompletedMail(obj) {
     mailProvider: obj.mailProvider,
     bcc: updatedBcc?.length > 0 ? updatedBcc : '',
     cc: Cc?.length > 0 ? Cc : '',
-    certificatePath: `./exports/signed_certificate_${doc.objectId}.pdf`,
-    filename: docName,
   };
-  try {
-    const res = await sendMailWithAttachment(params);
-    // console.log("res ", res)
-    if (res?.status !== 'success') {
-      unlinkFile(`./exports/signed_certificate_${doc.objectId}.pdf`);
-    }
-  } catch (err) {
-    unlinkFile(`./exports/signed_certificate_${doc.objectId}.pdf`);
-  }
+  await sendMailWithAttachment(params);
 }
 
 // `sendMailsaveCertifcate` is used send completion mail and update complete status of document
-async function sendMailsaveCertifcate(doc, pfx, isCustomMail, mailProvider, filename) {
+async function sendMailsaveCertifcate(doc, pfx, isCustomMail, mailProvider) {
   const certificate = await GenerateCertificate(doc);
   const certificatePdf = await PDFDocument.load(certificate);
   const P12Buffer = fs.readFileSync(pfx.name);
@@ -335,13 +328,19 @@ async function sendMailsaveCertifcate(doc, pfx, isCustomMail, mailProvider, file
   //below is used to save signed certificate in exports folder
   fs.writeFileSync(certificatePath, signedCertificate);
   const file = await uploadFile('certificate.pdf', certificatePath);
+  unlinkFile(certificatePath);
   const body = { CertificateUrl: file.imageUrl };
   await axios.put(`${docUrl}/${doc.objectId}`, body, { headers });
   // used in API only
   if (doc.IsSendMail === false) {
     console.log("don't send mail");
   } else {
-    sendCompletedMail({ isCustomMail, doc, mailProvider, filename });
+    sendCompletedMail({
+      isCustomMail,
+      doc,
+      mailProvider,
+      certificateUrl: file.imageUrl,
+    }).catch(err => console.log('completion email not sent', err?.message));
   }
   saveFileUsage(CertificateBuffer.length, file.imageUrl, doc?.CreatedBy?.objectId);
   unlinkFile(pfx.name);
@@ -550,7 +549,7 @@ async function PDF(req) {
           if (hashForDoc) {
             doc.DocumentHash = hashForDoc;
           }
-          sendMailsaveCertifcate(doc, pfx, isCustomMail, mailProvider, `signed_${name}`);
+          sendMailsaveCertifcate(doc, pfx, isCustomMail, mailProvider);
         } else {
           unlinkFile(pfxname);
         }
