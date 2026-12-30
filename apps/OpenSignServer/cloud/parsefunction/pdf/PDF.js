@@ -198,7 +198,7 @@ async function sendNotifyMail(doc, signUser, mailProvider, publicUrl) {
 // `sendCompletedMail` is used to send copy of completed document mail
 async function sendCompletedMail(obj) {
   const doc = obj.doc;
-  const { cta, linksHtml } = documentLinks({
+  const { cta, linksHtml, linksText } = documentLinks({
     signedUrl: doc?.SignedUrl,
     certificateUrl: obj.certificateUrl,
   });
@@ -289,6 +289,7 @@ async function sendCompletedMail(obj) {
   const params = {
     extUserId: sender.objectId,
     docId: doc.objectId,
+    text: `All parties have signed "${pdfName}".\n\n${linksText}`,
     from: doc?.SenderName || TenantAppName,
     replyto: doc?.SenderMail || doc?.ExtUserPtr?.Email || '',
     recipient: recipient,

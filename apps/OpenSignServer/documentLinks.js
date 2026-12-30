@@ -15,7 +15,7 @@ function expiringLink(url) {
   return getSignedLocalUrl(base + file.pathname, LINK_DAYS * 24 * 60 * 60);
 }
 
-/** @returns {{ cta?: {text: string, url: string}, linksHtml: string }} */
+/** @returns {{ cta?: {text: string, url: string}, linksHtml: string, linksText: string }} */
 export function documentLinks({ signedUrl, certificateUrl }) {
   const doc = expiringLink(signedUrl);
   if (!doc) throw new Error('no signed file to link to');
@@ -27,5 +27,9 @@ export function documentLinks({ signedUrl, certificateUrl }) {
   const note =
     `<p style="margin:14px 0 0 0">The links work for ${LINK_DAYS} days. Anyone with this email can use them, ` +
     `so save your copy and don't forward the email.</p>`;
-  return { cta: { text: 'Download document', url: doc }, linksHtml: certificateHtml + note };
+  const linksText =
+    `Download the document: ${doc}\n` +
+    (certificate ? `Download the completion certificate: ${certificate}\n` : '') +
+    `\nThe links work for ${LINK_DAYS} days. Anyone with this email can use them.`;
+  return { cta: { text: 'Download document', url: doc }, linksText, linksHtml: certificateHtml + note };
 }

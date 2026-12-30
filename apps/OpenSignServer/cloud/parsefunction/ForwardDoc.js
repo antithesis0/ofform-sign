@@ -35,7 +35,7 @@ export default async function forwardDoc(request) {
       const senderName = _docRes?.SenderName || _docRes?.ExtUserPtr?.Name;
 
       try {
-        const { cta, linksHtml } = documentLinks({
+        const { cta, linksHtml, linksText } = documentLinks({
           signedUrl: _docRes?.SignedUrl,
           certificateUrl: _docRes?.CertificateUrl,
         });
@@ -45,6 +45,7 @@ export default async function forwardDoc(request) {
             extUserId: extUserId,
             pdfName: docName,
             docId: docId,
+            text: `${senderName} sent you a copy of "${docName}".\n\n${linksText}`,
             recipient: recipients[i],
             subject: `${senderName} has signed the doc - ${docName}`,
             replyto: replyTo || '',
