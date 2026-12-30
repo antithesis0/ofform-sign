@@ -97,6 +97,14 @@ async function saveUser(userDetails) {
   }
 }
 export default async function AddAdmin(request) {
+  // SWURV: public signup was closed on 2026-09-10 (usersignup), but this first-run setup call
+  // was still open and unauthenticated, so anyone could create a sender account with it.
+  if (await new Parse.Query('contracts_Users').first({ useMasterKey: true })) {
+    throw new Parse.Error(
+      Parse.Error.OPERATION_FORBIDDEN,
+      'Setup is closed: this instance already has an account.'
+    );
+  }
   const userDetails = request.params.userDetails;
   const user = await saveUser(userDetails);
 

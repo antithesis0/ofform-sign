@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 
 const SelectFolder = ({ required, onSuccess, folderCls, isReset }) => {
   const appName =
-    "Swurv Sign";
+    "ofform";
   const drivename = appName;
   const { t } = useTranslation();
   const [isOpen, SetIsOpen] = useState(false);

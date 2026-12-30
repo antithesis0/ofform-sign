@@ -50,3 +50,11 @@ COPY apps/OpenSignServer/cloud/parsefunction/getReport.js  ./cloud/parsefunction
 # system-mail logging hook; the three send functions above carry the BCC + log.
 COPY apps/OpenSignServer/swurvMailLog.js ./swurvMailLog.js
 COPY apps/OpenSignServer/index.js        ./index.js
+
+# ofform rebrand: the completion certificate's logo and the signature's name/contact.
+# logo.png is the wordmark padded to 4:1, the shape GenerateCertificate.js draws.
+COPY apps/OpenSignServer/cloud/parsefunction/generateCertificatebydocId.js ./cloud/parsefunction/generateCertificatebydocId.js
+COPY apps/OpenSignServer/images/logo.png ./images/logo.png
+
+# Close the first-run setup call once an account exists (see AddAdmin.js).
+COPY apps/OpenSignServer/cloud/parsefunction/AddAdmin.js ./cloud/parsefunction/AddAdmin.js

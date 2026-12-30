@@ -803,7 +803,7 @@ function Placeholder(props) {
           bounds="parent"
           className="signYourselfBlock"
           style={{
-            border: "1.5px solid #5E5D8A",
+            border: "1.5px solid #6040B5",
             borderRadius: "2px",
             cursor: getCursor(),
             zIndex:

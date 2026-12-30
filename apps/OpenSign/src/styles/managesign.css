@@ -1,18 +1,18 @@
 /* Dark mode support for custom warning in Managesign */
 [data-theme="opensigndark"] .customwarning {
-  background-color: #374151 !important;
-  color: #E5E7EB !important;
-  border-color: #4B5563 !important;
+  background-color: #3A3A3A !important;
+  color: #E4E2DE !important;
+  border-color: #5C5C5C !important;
 }
 
 [data-theme="opensigndark"] .customwarning::before {
-  border-color: transparent transparent #4B5563 transparent !important;
+  border-color: transparent transparent #5C5C5C transparent !important;
 }
 
 /* Dark mode support for signature management warning */
 [data-theme="opensigndark"] .signWarning {
-  background-color: #374151 !important;
-  color: #E5E7EB !important;
+  background-color: #3A3A3A !important;
+  color: #E4E2DE !important;
 }
 
 /* Ensure the Managesign page background is consistent */
@@ -66,7 +66,7 @@
   color: white;
   cursor: pointer;
   padding: 10px 14px 10px;
-  background: #1F1E5B;
+  background: #111111;
   font-size: 12px;
   font-weight: 600;
   border-radius: 2px;
@@ -79,6 +79,6 @@
   box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.1),
     0 2px 4px rgba(0, 0, 0, 0.18);
-  background: #16154A;
+  background: #111111;
   color: white;
 }

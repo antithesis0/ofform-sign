@@ -20,8 +20,8 @@ const Tooltip = ({
         <i
           className="fa-light fa-question rounded-full border-[1px] py-[1.5px] px-[4px] text-[13px]"
           style={{
-            borderColor: iconColor ? iconColor : "#5E5D8A",
-            color: iconColor ? iconColor : "#5E5D8A"
+            borderColor: iconColor ? iconColor : "#6040B5",
+            color: iconColor ? iconColor : "#6040B5"
           }}
         ></i>
       </sup>
@@ -37,8 +37,8 @@ const Tooltip = ({
           <i
             className="fa-light fa-question rounded-full border-[1px] py-[1.5px] px-[4px] text-[13px]"
             style={{
-              borderColor: iconColor ? iconColor : "#5E5D8A",
-              color: iconColor ? iconColor : "#5E5D8A"
+              borderColor: iconColor ? iconColor : "#6040B5",
+              color: iconColor ? iconColor : "#6040B5"
             }}
           ></i>
         </sup>

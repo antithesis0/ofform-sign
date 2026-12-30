@@ -20,7 +20,7 @@ export const appInfo = {
     ? `${process.env.REACT_APP_GOOGLECLIENTID}`
     : "",
   metaDescription:
-    "Secure document signing for Swurv clients.",
+    "ofform, electronic signatures by Swurv.",
   settings: [
     {
       role: "contracts_Admin",

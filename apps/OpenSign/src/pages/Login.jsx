@@ -18,11 +18,12 @@ import {
 } from "../constant/Utils";
 import Loader from "../primitives/Loader";
 import { useTranslation } from "react-i18next";
+import SourceLink from "../components/SourceLink";
 import SelectLanguage from "../components/pdf/SelectLanguage";
 
 function Login() {
   const appName =
-    "Swurv Sign";
+    "ofform";
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
@@ -531,6 +532,7 @@ function Login() {
               </div>
             </div>
             <SelectLanguage />
+            <SourceLink className="mt-2 text-center" />
             {state.alertMsg && (
               <Alert type={state.alertType}>{state.alertMsg}</Alert>
             )}

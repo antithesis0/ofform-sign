@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import AgreementContent from "./AgreementContent";
+import SourceLink from "../SourceLink";
+import logo from "../../assets/images/logo.png";
+import { getThemedLogo } from "../../constant/const";
 
 function AgreementSign(props) {
   const { t } = useTranslation();
@@ -10,6 +13,11 @@ function AgreementSign(props) {
     <>
       <div className="op-modal op-modal-open absolute z-[448]">
         <div className="w-[95%] md:w-[60%] lg:w-[40%] op-modal-box overflow-y-auto hide-scrollbar text-sm p-4">
+          <img
+            src={getThemedLogo(logo)}
+            alt="ofform"
+            className="h-[36px] w-auto mb-3"
+          />
           <div className="flex flex-row items-center">
             <div className="text-[11px] md:text-base text-base-content">
               <span>{t("agree-p1")}</span>
@@ -38,6 +46,7 @@ function AgreementSign(props) {
           <div className="mt-2  text-base-content">
             <span className="text-[11px]">{t("agreement-note")}</span>
           </div>
+          <SourceLink className="mt-2" />
         </div>
       </div>
       {isShowAgreeTerms && (

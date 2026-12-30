@@ -55,7 +55,7 @@ function Form() {
 
 const Forms = (props) => {
   const appName =
-    "Swurv Sign";
+    "ofform";
   const { t } = useTranslation();
   const abortController = new AbortController();
   const inputFileRef = useRef(null);

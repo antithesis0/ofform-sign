@@ -2,8 +2,9 @@ import React, { useEffect, useState } from "react";
 import Package from "../../package.json";
 import axios from "axios";
 import { useTranslation } from "react-i18next";
+import SourceLink from "./SourceLink";
 const Footer = () => {
-  const appName = "Swurv Sign";
+  const appName = "ofform";
   const { t } = useTranslation();
   const [showButton, setShowButton] = useState(false);
   const [version, setVersion] = useState("");
@@ -50,6 +51,7 @@ const Footer = () => {
               {version ? version : `${Package.version} `})
             </span>
           </p>
+          <SourceLink />
         </aside>
       </footer>
       <button

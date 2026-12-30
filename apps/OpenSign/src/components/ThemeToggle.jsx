@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 
 const ThemeToggle = () => {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    // SWURV: dark is the brand default (swurv.tax is dark-only), so an absent
-    // preference means dark. Only an explicit "light" choice opts out.
+    // ofform: paper (light) is the brand default, so an absent preference means
+    // light. Only an explicit "dark" choice opts in.
     const storedTheme = localStorage.getItem("theme");
-    const dark = storedTheme !== "light";
+    const dark = storedTheme === "dark";
     setIsDark(dark);
     document.documentElement.setAttribute(
       "data-theme",
@@ -32,7 +32,7 @@ const ThemeToggle = () => {
       <input
         id="dark-mode-toggle"
         type="checkbox"
-        className="op-toggle checked:[--tglbg:#F0790C] transition-all checked:bg-white"
+        className="op-toggle checked:[--tglbg:#B49AFF] transition-all checked:bg-white"
         checked={isDark}
         onChange={handleChange}
       />

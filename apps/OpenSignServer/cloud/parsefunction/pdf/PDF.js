@@ -38,8 +38,8 @@ import {
 const serverUrl = cloudServerUrl; // process.env.SERVER_URL;
 const APPID = serverAppId;
 const masterKEY = process.env.MASTER_KEY;
-const eSignName = 'OpenSign';
-const eSigncontact = 'hello@opensignlabs.com';
+const eSignName = 'ofform';
+const eSigncontact = 'hello@swurv.tax';
 const docUrl = `${serverUrl}/classes/contracts_Document`;
 const headers = {
   'Content-Type': 'application/json',
@@ -170,7 +170,7 @@ async function sendNotifyMail(doc, signUser, mailProvider, publicUrl) {
         title: `Signed by ${signerName}`,
         bodyHtml:
           `<p style="margin:0 0 10px 0">Dear ${creatorName},</p>` +
-          `<p style="margin:0"><strong style="color:#1F1E5B">${pdfName}</strong> has been signed by ` +
+          `<p style="margin:0"><strong style="color:#111111">${pdfName}</strong> has been signed by ` +
           `${signerName} ("${signerEmail}").</p>`,
         cta: { text: 'View document', url: viewDocUrl },
         footerHtml:
@@ -216,7 +216,7 @@ async function sendCompletedMail(obj) {
   let body = swurvEmailShell({
     title: 'Signed by all parties',
     bodyHtml:
-      `<p style="margin:0">All parties have signed <strong style="color:#1F1E5B">${pdfName}</strong>. ` +
+      `<p style="margin:0">All parties have signed <strong style="color:#111111">${pdfName}</strong>. ` +
       `The completed document is attached to this email.</p>`,
     footerHtml:
       `This is an automated email from ${TenantAppName}. For any questions about this email, ` +

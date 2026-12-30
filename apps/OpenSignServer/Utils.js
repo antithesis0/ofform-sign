@@ -18,7 +18,7 @@ dotenv.config({ quiet: true });
 
 export const cloudServerUrl = 'http://localhost:8080/app';
 export const serverAppId = process.env.APP_ID || 'opensign';
-export const appName = 'Swurv Sign'; // email sender + templates only; PDF/cert attribution is frontend-side and unchanged
+export const appName = 'ofform';
 export const prefillDraftDocWidget = ['date', 'textbox', 'checkbox', 'radio button', 'image'];
 export const prefillDraftTemWidget = [
   'date',
@@ -672,7 +672,7 @@ export const mailTemplate = param => {
     title: 'Signature request',
     bodyHtml:
       `<p style="margin:0">${param.senderName} has requested you to review and sign ` +
-      `<strong style="color:#1F1E5B">${param.title}</strong>.</p>` +
+      `<strong style="color:#111111">${param.title}</strong>.</p>` +
       swurvDetailRows([
         { label: 'Sender', value: 'hello@swurv.tax' },
         { label: 'Organization', value: param.organization },

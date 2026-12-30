@@ -109,12 +109,12 @@ const Sidebar = () => {
       </div>
       <nav
         className="op-menu op-menu-sm"
-        aria-label="Swurv Sign Sidebar Navigation"
+        aria-label="ofform Sidebar Navigation"
       >
         <ul
           className="text-sm"
           role="menubar"
-          aria-label="Swurv Sign Sidebar Navigation"
+          aria-label="ofform Sidebar Navigation"
         >
           {menuList.map((item) =>
             !item.children ? (

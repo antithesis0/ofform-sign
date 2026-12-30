@@ -24,7 +24,7 @@ async function sendDeclineMail(doc, publicUrl, userId, reason) {
       title: `Declined by ${signerName}`,
       bodyHtml:
         `<p style="margin:0 0 10px 0">Dear ${creatorName},</p>` +
-        `<p style="margin:0"><strong style="color:#1F1E5B">${pdfName}</strong> has been declined by ` +
+        `<p style="margin:0"><strong style="color:#111111">${pdfName}</strong> has been declined by ` +
         `${signerName} ("${signerEmail}") on ${new Date().toLocaleDateString()}.</p>` +
         swurvDetailRows([{ label: 'Reason', value: reason || 'Not specified' }]),
       cta: { text: 'View document', url: viewDocUrl },

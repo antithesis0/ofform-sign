@@ -30,7 +30,7 @@ const AppLoader = () => {
 };
 function Opensigndrive() {
   const appName =
-    "Swurv Sign";
+    "ofform";
   const drivename = appName;
   const { t } = useTranslation();
   const navigate = useNavigate();

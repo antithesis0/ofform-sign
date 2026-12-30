@@ -11,18 +11,18 @@
  * Imported last in src/index.jsx.
  */
 
-/* ---------- Dark (default, the swurv.tax look) ---------- */
+/* ---------- Dark ---------- */
 [data-theme="opensigndark"] {
-  /* Text greys -> inverted neutral ramp, anchored on --gray-300 #E0E0E0 */
+  /* Text greys -> inverted neutral ramp, anchored on mist */
   .text-gray-900,
   .text-gray-800 { color: #FFFFFF; }
   .text-gray-700,
-  .text-gray-600 { color: #E0E0E0; }
+  .text-gray-600 { color: #E4E2DE; }
   .text-gray-500,
-  .text-gray-300 { color: #CBD5E0; }
-  .text-gray-400 { color: #A0AEC0; }
+  .text-gray-300 { color: #D0CEC9; }
+  .text-gray-400 { color: #A5A5A5; }
 
-  /* Borders -> swurv.tax hairline family */
+  /* Borders -> hairline family */
   .border-gray-100 { border-color: rgba(255, 255, 255, 0.06); }
   .border-gray-300 { border-color: rgba(255, 255, 255, 0.10); }
   .border-gray-400 { border-color: rgba(255, 255, 255, 0.16); }
@@ -30,18 +30,18 @@
   .ring-gray-400   { --tw-ring-color: rgba(255, 255, 255, 0.24); }
 
   /* Surfaces -> base-200/300 elevation steps */
-  .bg-gray-50  { background-color: #171E2B; }
-  .bg-gray-100 { background-color: #1F2937; }
-  .bg-gray-200 { background-color: #2A3341; }
-  .bg-white    { background-color: #171E2B; }
+  .bg-gray-50  { background-color: #1B1B1B; }
+  .bg-gray-100 { background-color: #252525; }
+  .bg-gray-200 { background-color: #303030; }
+  .bg-white    { background-color: #1B1B1B; }
 
-  /* Blues -> brand. #F29E4D is swurv.tax's link/heading colour on dark. */
+  /* Blues -> brand. uv is legible on dark. */
   .text-blue-500,
   .text-blue-600,
-  .text-blue-700 { color: #F29E4D; }
-  .bg-blue-500 { background-color: #F0790C; color: #16154A; }
+  .text-blue-700 { color: #B49AFF; }
+  .bg-blue-500 { background-color: #B49AFF; color: #111111; }
 
-  /* Status -> lightened for legibility on #111827 */
+  /* Status -> lightened for legibility on #111111 */
   .text-red-500,
   .text-red-600,
   .text-red-800 { color: #F87171; }
@@ -51,36 +51,41 @@
   .text-green-600 { color: #34D399; }
 }
 
-/* ---------- Light (on-brand derivative) ---------- */
+/* ---------- Light (default) ---------- */
 [data-theme="opensigncss"] {
-  .text-gray-900 { color: #1A202C; }
-  .text-gray-800 { color: #2D3748; } /* --text */
-  .text-gray-700 { color: #374151; }
-  .text-gray-600 { color: #4B5563; } /* --gray-600 */
-  .text-gray-500 { color: #718096; } /* --text-light */
-  .text-gray-400 { color: #A0AEC0; }
+  .text-gray-900 { color: #111111; }
+  .text-gray-800 { color: #111111; }
+  .text-gray-700 { color: #252525; }
+  .text-gray-600 { color: #3A3A3A; }
+  .text-gray-500 { color: #5F5F5F; }
+  .text-gray-400 { color: #888888; }
 
-  .border-gray-100 { border-color: #F0F0F3; } /* --gray-100 */
-  .border-gray-300 { border-color: #E0E0E0; } /* --gray-300 */
-  .border-gray-400 { border-color: #CBD5E0; }
-  .border-gray-500 { border-color: #A0AEC0; }
-  .ring-gray-400   { --tw-ring-color: #A0AEC0; }
+  .border-gray-100 { border-color: #E4E2DE; }
+  .border-gray-300 { border-color: #E4E2DE; }
+  .border-gray-400 { border-color: #D0CEC9; }
+  .border-gray-500 { border-color: #888888; }
+  .ring-gray-400   { --tw-ring-color: #888888; }
 
-  .bg-gray-50  { background-color: #F9FAFB; } /* --gray-50 */
-  .bg-gray-100 { background-color: #F0F0F3; }
-  .bg-gray-200 { background-color: #E2E8F0; }
+  .bg-gray-50  { background-color: #F5F4F0; }
+  .bg-gray-100 { background-color: #E4E2DE; }
+  .bg-gray-200 { background-color: #E4E2DE; }
 
-  /* Navy, not orange: #F0790C on white is ~2.9:1 and fails AA for text. */
+  /* uvText, not uv: uv on white fails AA for text. */
   .text-blue-500,
   .text-blue-600,
-  .text-blue-700 { color: #1F1E5B; }
-  .bg-blue-500 { background-color: #F0790C; color: #16154A; }
+  .text-blue-700 { color: #6040B5; }
+  .bg-blue-500 { background-color: #B49AFF; color: #111111; }
 
   .text-red-500,
   .text-red-600,
-  .text-red-800 { color: #DC2626; }
-  .border-red-600 { border-color: #DC2626; }
+  .text-red-800 { color: #B42318; }
+  .border-red-600 { border-color: #B42318; }
   .text-green-400,
   .text-green-500,
-  .text-green-600 { color: #059669; }
+  .text-green-600 { color: #176B46; }
+
+  /* Primary is uv, which fails contrast as text on light surfaces. */
+  .op-link-primary,
+  .op-text-primary,
+  .text-primary { color: #6040B5; }
 }

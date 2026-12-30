@@ -163,7 +163,7 @@
 }
 
 .draft {
-  background-color: #5E5D8A;
+  background-color: #6040B5;
   color: #fff;
 }
 
@@ -206,8 +206,8 @@ a {
 
 /* Dark mode support for HoverCard */
 [data-theme="opensigndark"] .HoverCardContent {
-  background-color: #1F2937;
-  color: #E5E7EB;
+  background-color: #252525;
+  color: #E4E2DE;
   box-shadow:
     hsl(0 0% 0% / 50%) 0px 10px 38px -10px,
     hsl(0 0% 0% / 30%) 0px 10px 20px -15px;
@@ -235,7 +235,7 @@ a {
 
 /* Dark mode support for HoverCard arrow */
 [data-theme="opensigndark"] .HoverCardArrow {
-  fill: #1F2937;
+  fill: #252525;
 }
 
 @keyframes slideUpAndFade {

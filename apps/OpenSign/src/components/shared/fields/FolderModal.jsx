@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 const FolderModal = (props) => {
   const { t } = useTranslation();
   const appName =
-    "Swurv Sign";
+    "ofform";
   const drivename = appName;
   const [clickFolder, setClickFolder] = useState("");
   const [folderList, setFolderList] = useState([]);

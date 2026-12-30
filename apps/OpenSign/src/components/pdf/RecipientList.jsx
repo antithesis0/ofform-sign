@@ -107,13 +107,13 @@ const RecipientList = (props) => {
             data-tut="prefillTour"
             className={`${
               props.uniqueId === obj.Id
-                ? "op-bg-primary text-white"
+                ? "op-bg-primary text-primary-content"
                 : "transparent text-base-content"
             } cursor-pointer px-2 py-1 m-1 mb-2 border-[1px] gap-1 rounded-xl flex justify-center items-center op-border-primary text-[12px] font-bold whitespace-nowrap text-ellipsis`}
             onClick={(e) => handleSelectRecipient(e, ind, obj, true)}
           >
             <i
-              className={`${props.uniqueId === obj.Id ? "bg-white op-text-primary" : "op-bg-primary text-white"} w-[20px] h-[20px] flex justify-center items-center text-[10px] fa-light fa-signature rounded-full`}
+              className={`${props.uniqueId === obj.Id ? "bg-white op-text-primary" : "op-bg-primary text-primary-content"} w-[20px] h-[20px] flex justify-center items-center text-[10px] fa-light fa-signature rounded-full`}
             ></i>
             <span>{obj.Name}</span>
           </div>

@@ -47,7 +47,7 @@ export default async function forwardDoc(request) {
             html: swurvEmailShell({
               title: 'Document copy',
               bodyHtml:
-                `<p style="margin:0">A copy of <strong style="color:#1F1E5B">${docName}</strong> is attached to this email.</p>`,
+                `<p style="margin:0">A copy of <strong style="color:#111111">${docName}</strong> is attached to this email.</p>`,
               footerHtml:
                 `This is an automated email from ${TenantAppName}. For any questions about this email, ` +
                 `please contact hello@swurv.tax directly.`,

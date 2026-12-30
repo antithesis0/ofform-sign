@@ -37,7 +37,7 @@ export const RenderReportCell = ({
 }) => {
   const { t } = useTranslation();
   const appName =
-    "Swurv Sign";
+    "ofform";
   const drivename = appName;
   switch (col) {
     case "Sr.No":

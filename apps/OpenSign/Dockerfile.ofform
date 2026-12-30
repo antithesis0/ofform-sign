@@ -1,0 +1,9 @@
+# ofform front end, layered on the running themed image instead of rebuilt inside Docker:
+# `vite build` peaks near 1.8 GB, more than the shared Docker VM reliably has free, so it
+# runs on the host first (scripts/build-ofform.sh). Same approach as Dockerfile.swurv.
+FROM swurv/opensign-client:v2.41.3-swurv1
+RUN rm -rf build
+COPY apps/OpenSign/build ./build
+RUN echo "v2.41.3" > build/version.txt \
+ && sed -i '/<head>/a\<script src="/env.js"></script>' build/index.html \
+ && grep -q '/env.js' build/index.html

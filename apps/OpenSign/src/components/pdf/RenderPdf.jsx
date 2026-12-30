@@ -422,8 +422,8 @@ function RenderPdf(props) {
     document.querySelectorAll(".signYourselfBlock").forEach((w) => {
       w.style.border =
         w.id === String(scrollTriggerId)
-          ? "1.5px solid #F0790C" // active widget in brand orange
-          : "1.5px solid #5E5D8A"; // others in slate
+          ? "1.5px solid #B49AFF" // active widget in brand orange
+          : "1.5px solid #6040B5"; // others in slate
     });
   }, [
     scrollTriggerId,
@@ -1035,7 +1035,7 @@ function RenderPdf(props) {
                   top: "0px",
                   width: "0px",
                   height: "0px",
-                  border: "2px dashed #5E5D8A",
+                  border: "2px dashed #6040B5",
                   backgroundColor: "rgba(94, 93, 138, 0.1)",
                   pointerEvents: "none",
                   zIndex: 9999

@@ -22,12 +22,12 @@ if (localStorage.getItem("showUpgradeProgress")) {
   showUpgradeProgress();
 }
 
-// SWURV: index.html ships data-theme="opensigndark" as the default, so only an
-// explicit "light" preference needs applying here -- doing it before React mounts
-// avoids a flash of the dark theme for users who chose light.
+// ofform: index.html ships the light theme as the default, so only an explicit
+// "dark" preference needs applying here -- doing it before React mounts avoids a
+// flash of the light theme for users who chose dark.
 const savedTheme = localStorage.getItem("theme");
-if (savedTheme === "light") {
-  document.documentElement.setAttribute("data-theme", "opensigncss");
+if (savedTheme === "dark") {
+  document.documentElement.setAttribute("data-theme", "opensigndark");
 }
 
 

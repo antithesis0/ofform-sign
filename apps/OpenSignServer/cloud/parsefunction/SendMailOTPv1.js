@@ -38,7 +38,7 @@ async function sendMailOTPv1(request) {
             title: 'Verification code',
             bodyHtml:
               `<p style="margin:0 0 14px 0">Your verification code for ${AppName} is:</p>` +
-              `<p style="margin:0;font-size:38px;font-weight:700;letter-spacing:6px;color:#1F1E5B">${code}</p>`,
+              `<p style="margin:0;font-size:38px;font-weight:700;letter-spacing:6px;color:#111111">${code}</p>`,
             footerHtml: 'If you did not request this code, you can ignore this email.',
           }),
         });

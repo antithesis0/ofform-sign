@@ -4,7 +4,7 @@ import { NavLink } from "react-router";
 
 const Submenu = ({ item, closeSidebar, toggleSubmenu, submenuOpen }) => {
   const appName =
-    "Swurv Sign";
+    "ofform";
   const drivename = appName;
   const { t } = useTranslation();
   const { title, icon, children } = item;

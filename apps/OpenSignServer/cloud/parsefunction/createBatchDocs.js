@@ -164,6 +164,9 @@ async function sendMail(document, publicUrl) {
           cta: replacedRequestBody.includes('{{signing_url}}')
             ? undefined
             : { text: 'Review & sign', url: '{{signing_url}}' },
+          footerHtml:
+            'This is an automated email from ofform. For any questions about this request, ' +
+            'please contact hello@swurv.tax directly.',
         });
         const variables = {
           document_title: document?.Name,

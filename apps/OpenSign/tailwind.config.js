@@ -1,35 +1,26 @@
 /** @type {import('tailwindcss').Config} */
 
-// SWURV THEME — palette ported from swurv.tax (see NOTICE-swurv.md).
-// Source tokens, verbatim from swurv.tax/index.html :root —
-//   --primary #1F1E5B (Deep Navy)   --primary-dark #16154A   --secondary #5E5D8A (Slate Blue)
-//   --accent  #F0790C (Orange)      --accent-light #F29E4D   --gray-900 #111827 (site canvas)
-//   --text    #2D3748              --gray-50 #F9FAFB        --gray-100 #F0F0F3
-//   --gray-300 #E0E0E0             --gray-600 #4B5563
-// Status colours from swurv.tax/styles.css: success #10B981, warning #F59E0B, error #EF4444.
-// Hairline from swurv.tax/guides/index.html: rgba(255,255,255,0.1).
+// OFFORM THEME -- values from the ofform brand package (swurv-sites design/ofform/system/tokens.json):
+//   ink #111111  paper #F5F4F0  uv #B49AFF  carbon #252525  neutral #888888  mist #E4E2DE  uvText #6040B5
+// Rules from its guide: ultraviolet for actions with ink on it; uvText for accent text on light
+// surfaces (uv itself is too pale for text on paper); 4-8px corners.
 //
 // The theme KEYS (opensigncss / opensigndark) are deliberately unchanged: they are referenced
-// as Tailwind variants (`opensigncss:` / `opensigndark:`) in ~12 components and compared as
-// data-theme string literals in Header.jsx, constant/const.js, index.jsx and ThemeToggle.jsx.
-// Only the values are swapped.
+// as Tailwind variants and compared as data-theme literals across ~12 components.
 
-// Shared across both themes: swurv.tax's radius language and status colours.
-const swurvShared = {
-  info: "#5E5D8A",
-  "info-content": "#FFFFFF",
-  success: "#10B981",
-  "success-content": "#052E1F",
+const offormShared = {
+  success: "#176B46",
+  "success-content": "#FFFFFF",
   warning: "#F59E0B",
-  "warning-content": "#2A1A00",
-  error: "#EF4444",
+  "warning-content": "#111111",
+  error: "#B42318",
   "error-content": "#FFFFFF",
 
-  "--rounded-btn": "0.75rem", // 12px — swurv.tax .cta-button (upstream was 1.9rem pills)
-  "--rounded-box": "1rem", // 16px — swurv.tax default card radius
-  "--rounded-badge": "99px", // swurv.tax .eyebrow pill
+  "--rounded-btn": "0.5rem",
+  "--rounded-box": "0.5rem",
+  "--rounded-badge": "0.25rem",
   "--tab-border": "2px",
-  "--tab-radius": "0.75rem"
+  "--tab-radius": "0.5rem"
 };
 
 module.exports = {
@@ -37,8 +28,10 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        // swurv.tax loads Inter 400-800; see index.html
-        sans: ["Inter", "system-ui", "-apple-system", "sans-serif"]
+        // loaded in index.html
+        sans: ["Geist", "Arial", "sans-serif"],
+        display: ["Space Grotesk", "Arial", "sans-serif"],
+        mono: ["IBM Plex Mono", "monospace"]
       }
     }
   },
@@ -111,79 +104,60 @@ module.exports = {
     // themes: true,
     themes: [
       {
-        // Default theme (forced in src/index.jsx). This IS the swurv.tax look:
-        // near-black #111827 canvas, white body copy, orange as the action colour.
         opensigndark: {
-          ...swurvShared,
-
-          // Orange is primary in BOTH themes: navy #1F1E5B on a #111827 canvas is
-          // ~1.3:1 and unusable as a button. swurv.tax follows the same logic —
-          // on dark, orange carries emphasis and navy is a surface colour.
-          primary: "#F0790C", // --accent, Vibrant Orange
-          // Navy on orange (~5:1). swurv.tax uses white-on-orange, but only as the
-          // hover state of a 1.25rem/600 CTA; #FFFFFF on #F0790C is ~2.8:1 and fails
-          // even large-text AA, which does not hold up on small dense buttons.
-          "primary-content": "#16154A",
-
-          secondary: "#5E5D8A", // --secondary, Slate Blue
-          "secondary-content": "#FFFFFF",
-
-          accent: "#F29E4D", // --accent-light: the site's heading/link colour on dark
-          "accent-content": "#16154A",
-
-          neutral: "#1F2937",
-          "neutral-content": "#E0E0E0", // --gray-300
-
-          "base-100": "#111827", // --gray-900, the swurv.tax canvas
-          "base-200": "#171E2B", // slight elevation (cards)
-          "base-300": "#1F2937", // further elevated (panels)
-          "base-content": "#FFFFFF", // swurv.tax body colour
-
-          "--icon-color": "#E0E0E0",
-          "--icon-color-muted": "#9CA3AF",
-          "--icon-color-disabled": "#6B7280",
-          "--btn-disabled-bg": "#1F2937",
-          "--btn-disabled-color": "#6B7280",
-          "--btn-disabled-border": "#374151",
-
+          ...offormShared,
+          info: "#B49AFF",
+          "info-content": "#111111",
+          primary: "#B49AFF",
+          "primary-content": "#111111",
+          secondary: "#F5F4F0",
+          "secondary-content": "#111111",
+          accent: "#B49AFF",
+          "accent-content": "#111111",
+          neutral: "#252525",
+          "neutral-content": "#E4E2DE",
+          "base-100": "#111111",
+          "base-200": "#1B1B1B",
+          "base-300": "#252525",
+          "base-content": "#F5F4F0",
+          "--icon-color": "#E4E2DE",
+          "--icon-color-muted": "#A5A5A5",
+          "--icon-color-disabled": "#6B6B6B",
+          "--btn-disabled-bg": "#252525",
+          "--btn-disabled-color": "#888888",
+          "--btn-disabled-border": "#3A3A3A",
           "--navbar-padding": "0.8rem",
-          "--border-color": "rgba(255, 255, 255, 0.1)", // swurv.tax --hairline
-          "--tooltip-color": "#1F1E5B"
+          "--border-color": "rgba(255, 255, 255, 0.12)",
+          "--tooltip-color": "#252525"
         }
       },
       {
-        // Light theme, built from swurv.tax's own light tokens. The site itself is
-        // dark-only, so this is an on-brand derivative rather than a match.
+        // Default theme (index.html, src/index.jsx, ThemeToggle.jsx).
         opensigncss: {
-          ...swurvShared,
-
-          primary: "#F0790C",
-          "primary-content": "#16154A",
-
-          secondary: "#1F1E5B", // --primary, Deep Navy reads as the strong colour on light
+          ...offormShared,
+          info: "#6040B5",
+          "info-content": "#FFFFFF",
+          primary: "#B49AFF",
+          "primary-content": "#111111",
+          secondary: "#111111",
           "secondary-content": "#FFFFFF",
-
-          accent: "#F0790C", // full-strength orange; --accent-light is too pale on white
-          "accent-content": "#16154A",
-
-          neutral: "#E0E0E0", // --gray-300
-          "neutral-content": "#4B5563", // --gray-600
-
+          accent: "#6040B5",
+          "accent-content": "#FFFFFF",
+          neutral: "#E4E2DE",
+          "neutral-content": "#252525",
           "base-100": "#FFFFFF",
-          "base-200": "#F9FAFB", // --gray-50
-          "base-300": "#F0F0F3", // --gray-100
-          "base-content": "#2D3748", // --text
-
-          "--icon-color": "#4B5563",
-          "--icon-color-muted": "#718096", // --text-light
-          "--icon-color-disabled": "#A0AEC0",
-          "--btn-disabled-bg": "#F0F0F3",
-          "--btn-disabled-color": "#A0AEC0",
-          "--btn-disabled-border": "#E0E0E0",
-
+          "base-200": "#F5F4F0",
+          "base-300": "#ECEAE5",
+          "base-content": "#111111",
+          "--icon-color": "#252525",
+          "--icon-color-muted": "#5F5F5F",
+          "--icon-color-disabled": "#888888",
+          "--btn-disabled-bg": "#E4E2DE",
+          "--btn-disabled-color": "#888888",
+          "--btn-disabled-border": "#E4E2DE",
           "--navbar-padding": "0.8rem",
-          "--border-color": "#E0E0E0",
-          "--tooltip-color": "#1F1E5B"
+          "--border-color": "#E4E2DE",
+          "--tooltip-color": "#111111"
         }
       }
     ],
