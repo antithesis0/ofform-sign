@@ -39,7 +39,7 @@ const serverUrl = cloudServerUrl; // process.env.SERVER_URL;
 const APPID = serverAppId;
 const masterKEY = process.env.MASTER_KEY;
 const eSignName = 'ofform';
-const eSigncontact = 'hello@swurv.tax';
+const eSigncontact = 'hello@ofform.app';
 const docUrl = `${serverUrl}/classes/contracts_Document`;
 const headers = {
   'Content-Type': 'application/json',
@@ -175,7 +175,7 @@ async function sendNotifyMail(doc, signUser, mailProvider, publicUrl) {
         cta: { text: 'View document', url: viewDocUrl },
         footerHtml:
           `This is an automated email from ${TenantAppName}. For any questions about this email, ` +
-          `please contact hello@swurv.tax directly.`,
+          `please contact hello@ofform.app directly.`,
       });
 
       const params = {
@@ -220,7 +220,7 @@ async function sendCompletedMail(obj) {
       `The completed document is attached to this email.</p>`,
     footerHtml:
       `This is an automated email from ${TenantAppName}. For any questions about this email, ` +
-      `please contact hello@swurv.tax directly.`,
+      `please contact hello@ofform.app directly.`,
   });
 
   if (obj?.isCustomMail) {

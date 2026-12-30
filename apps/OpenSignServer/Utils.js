@@ -674,7 +674,7 @@ export const mailTemplate = param => {
       `<p style="margin:0">${param.senderName} has requested you to review and sign ` +
       `<strong style="color:#111111">${param.title}</strong>.</p>` +
       swurvDetailRows([
-        { label: 'Sender', value: 'hello@swurv.tax' },
+        { label: 'Sender', value: 'hello@ofform.app' },
         { label: 'Organization', value: param.organization },
         { label: 'Expires on', value: param.localExpireDate },
         { label: 'Note', value: param.note },
@@ -682,7 +682,7 @@ export const mailTemplate = param => {
     cta: { text: 'Review & sign', url: param.signingUrl },
     footerHtml:
       `This is an automated email from ${appName}. For any questions about this request, ` +
-      `please contact hello@swurv.tax directly.`,
+      `please contact hello@ofform.app directly.`,
   });
 
   return { subject, body };

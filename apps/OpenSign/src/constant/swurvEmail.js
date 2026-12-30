@@ -2,11 +2,11 @@
  * ofform-branded email shell (frontend copy).
  *
  * Mirrors apps/OpenSignServer/swurvEmail.js. They are separate bundles and cannot
- * share a module, so the two must be kept in sync by hand -- see NOTICE-swurv.md.
+ * share a module, so the two must be kept in sync by hand -- see NOTICE.md.
  *
  * Every outbound template in this server used the same layout: #f5f5f5 page, white
  * card, OpenSign logo, teal #47a3ad title band. This replaces that with the ofform
- * brand (see NOTICE-swurv.md).
+ * brand (see NOTICE.md).
  *
  * Deliberately LIGHT, not a dark canvas: HTML email is the one place a
  * dark background misbehaves. Outlook ignores much of it and Gmail/Apple dark-mode
@@ -94,7 +94,7 @@ export const swurvEmailShell = ({ title, bodyHtml, cta, footerHtml }) => {
     </table>
     <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" style="max-width:600px;width:100%">
       <tr><td style="padding:16px 24px;font-family:${FONT};font-size:12px;line-height:1.5;color:${MUTED}">
-        ${footerHtml ? footerHtml + '<br /><br />' : ''}ofform is Swurv&#39;s e-signature service.
+        ${footerHtml ? footerHtml + '<br /><br />' : ''}Sent with ofform, electronic signatures for business.
       </td></tr>
     </table>
   </td></tr>

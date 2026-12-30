@@ -9,7 +9,7 @@ import { getSecureUrl } from '../../Utils.js';
 import { parseUploadFile } from '../../utils/fileUtils.js';
 dotenv.config({ quiet: true });
 const eSignName = 'ofform';
-const eSigncontact = 'hello@swurv.tax';
+const eSigncontact = 'hello@ofform.app';
 
 // `uploadFile` is used to create url in from pdfFile
 async function uploadFile(pdfName, filepath) {

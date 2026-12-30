@@ -120,7 +120,7 @@ export function getEnv() {
 }
 const appName = "ofform";
 
-export const defaultMailBody = `<p>Hi {{receiver_name}},</p><br><p>We hope this email finds you well. {{sender_name}}&nbsp;has requested you to review and sign&nbsp;{{document_title}}.</p><p>Your signature is crucial to proceed with the next steps as it signifies your agreement and authorization.</p><br><br><p>If you have any questions or need further clarification regarding the document or the signing process,  please contact the sender.</p><br><p>Thanks</p><p>The Swurv team</p><br>`;
+export const defaultMailBody = `<p>Hi {{receiver_name}},</p><br><p>We hope this email finds you well. {{sender_name}}&nbsp;has requested you to review and sign&nbsp;{{document_title}}.</p><p>Your signature is crucial to proceed with the next steps as it signifies your agreement and authorization.</p><br><br><p>If you have any questions or need further clarification regarding the document or the signing process,  please contact the sender.</p><br><p>Thanks</p><p>{{sender_name}}</p><br>`;
 export const defaultMailSubject = `{{sender_name}} has requested you to sign {{document_title}}`;
 export const nonPresentMaskCss = (base) => ({
   ...base,
@@ -4229,7 +4229,7 @@ export const mailTemplate = (param) => {
       `<p style="margin:0">${param.senderName} has requested you to review and sign ` +
       `<strong style="color:#111111">${param.title}</strong>.</p>` +
       swurvDetailRows([
-        { label: "Sender", value: "hello@swurv.tax" },
+        { label: "Sender", value: "hello@ofform.app" },
         { label: "Organization", value: param.organization },
         { label: "Expires on", value: param.localExpireDate },
         { label: "Note", value: param.note }
@@ -4237,7 +4237,7 @@ export const mailTemplate = (param) => {
     cta: { text: "Review & sign", url: param.signingUrl },
     footerHtml:
       `This is an automated email from ofform. For any questions about this request, ` +
-      `please contact hello@swurv.tax directly.`
+      `please contact hello@ofform.app directly.`
   });
 
   return { subject, body };

@@ -166,7 +166,7 @@ async function sendMail(document, publicUrl) {
             : { text: 'Review & sign', url: '{{signing_url}}' },
           footerHtml:
             'This is an automated email from ofform. For any questions about this request, ' +
-            'please contact hello@swurv.tax directly.',
+            'please contact hello@ofform.app directly.',
         });
         const variables = {
           document_title: document?.Name,
@@ -197,7 +197,7 @@ async function sendMail(document, publicUrl) {
         recipient: existSigner?.Email || signerMail[i].email,
         subject: replaceVar?.subject ? replaceVar?.subject : mailTemplate(mailparam).subject,
         from: from,
-        replyto: 'hello@swurv.tax',
+        replyto: 'hello@ofform.app',
         html: replaceVar?.body ? replaceVar?.body : mailTemplate(mailparam).body,
       };
       await axios.post(url, params, { headers: headers });

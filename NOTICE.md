@@ -1,8 +1,8 @@
-# Modifications by Swurv
+# Modifications in ofform
 
-> **ofform rebrand (2026-12-30, branch `ofform-rebrand`).** The app is now branded **ofform** ("ofform is Swurv's
-> e-signature service"), at `https://sign.ofform.app` beside `https://sign.swurv.tax`. It supersedes the Swurv look
-> described below: palette, type and logos come from the ofform brand package, light is the default theme, and the
+> **ofform rebrand (2026-12-30, branch `ofform`).** The app is now **ofform**, at `https://sign.ofform.app`
+> (`https://sign.swurv.tax` still serves older links). This repository was called `swurv-opensign` until then, and
+> its branch `swurv-theme`. It supersedes the Swurv look described below: palette, type and logos come from the ofform brand package, light is the default theme, and the
 > certificate logo, certificate file name and PDF signature name/contact now say ofform instead of OpenSign.
 > Every signer, the sign-in page and the staff footer now link to this source (AGPL-3 section 13).
 > Behaviour change: `addadmin`, the unauthenticated first-run setup call, refuses once an account exists.
@@ -13,7 +13,7 @@
 This repository is a fork of [OpenSignLabs/OpenSign](https://github.com/OpenSignLabs/OpenSign),
 which is licensed under the **GNU Affero General Public License v3** (see `LICENSE`).
 
-Branch `swurv-theme` is based on upstream tag **v2.41.3** and is deployed at
+Branch `ofform` is based on upstream tag **v2.41.3** and is deployed at
 `https://sign.ofform.app` and `https://sign.swurv.tax`. In accordance with AGPL-3 §13, the modified source is
 published here for anyone interacting with that instance over a network.
 
