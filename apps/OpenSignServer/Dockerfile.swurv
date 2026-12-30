@@ -62,5 +62,6 @@ COPY apps/OpenSignServer/cloud/parsefunction/AddAdmin.js ./cloud/parsefunction/A
 # Signed documents are linked, never attached, and files can move to a new host
 # while documents stored under the old one keep working.
 COPY apps/OpenSignServer/documentLinks.js ./documentLinks.js
+COPY apps/OpenSignServer/setCompletion.js ./setCompletion.js
 COPY apps/OpenSignServer/cloud/parsefunction/getSignedUrl.js ./cloud/parsefunction/getSignedUrl.js
 COPY apps/OpenSignServer/cloud/customRoute/deleteAccount/deleteFileUrl.js ./cloud/customRoute/deleteAccount/deleteFileUrl.js

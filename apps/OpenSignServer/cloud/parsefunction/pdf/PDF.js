@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { swurvEmailShell } from '../../../swurvEmail.js';
 import { documentLinks } from '../../../documentLinks.js';
+import { completeSet } from '../../../setCompletion.js';
 import { createHash } from 'node:crypto';
 import axios from 'axios';
 import { PDFDocument } from 'pdf-lib';
@@ -335,6 +336,9 @@ async function sendMailsaveCertifcate(doc, pfx, isCustomMail, mailProvider) {
   // used in API only
   if (doc.IsSendMail === false) {
     console.log("don't send mail");
+  } else if (doc.SetId) {
+    // Part of a set: one email goes out when the whole set is done.
+    completeSet(doc.SetId);
   } else {
     sendCompletedMail({
       isCustomMail,

@@ -74,6 +74,27 @@ import * as utils from "../utils";
 import { useWindowSize } from "../hook/useWindowSize";
 import { useScroll } from "../context/ScrollPdfContext";
 
+// The next signing link of a set as a path on this site, or "" when there is none. Only our own
+// /login/ links are followed automatically. The hop count stops documents that point at each other.
+const nextInSet = (redirectUrl) => {
+  try {
+    const url = new URL(redirectUrl);
+    const ours =
+      url.host === window.location.host || url.host === "sign.ofform.app";
+    if (!ours || !url.pathname.startsWith("/login/")) return "";
+    const last = JSON.parse(sessionStorage.getItem("setHops") || "{}");
+    const count = Date.now() - (last.at || 0) < 60000 ? last.count + 1 : 1;
+    if (count > 20) return "";
+    sessionStorage.setItem(
+      "setHops",
+      JSON.stringify({ at: Date.now(), count })
+    );
+    return url.pathname;
+  } catch {
+    return "";
+  }
+};
+
 function PdfRequestFiles(
 ) {
   const { t } = useTranslation();
@@ -347,6 +368,18 @@ function PdfRequestFiles(
             ""; //signerObjectId is contactBookId refer from public template flow
         if (currUserId) {
           setSignerObjectId(currUserId);
+        }
+        // A set of documents shares one email link. If this signer has already signed this one,
+        // go straight to the next, so the link reopens at the first document still to sign.
+        if (isGuestSignFlow && !isNextUser && !isSuccessPage) {
+          const signedByMe = documentData[0]?.AuditTrail?.some(
+            (x) => x?.UserPtr?.objectId === currUserId && x.Activity === "Signed"
+          );
+          const next = signedByMe && nextInSet(documentData[0]?.RedirectUrl);
+          if (next) {
+            window.location.replace(next);
+            return;
+          }
         }
         if (documentData[0].SignedUrl) {
           setPdfUrl(documentData[0].SignedUrl);
