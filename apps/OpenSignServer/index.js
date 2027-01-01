@@ -14,8 +14,9 @@ import FSFilesAdapter from '@parse/fs-files-adapter';
 import { app as customRoute } from './cloud/customRoute/customApp.js';
 import { exec } from 'child_process';
 import { createTransport } from 'nodemailer';
-import { logMail } from './swurvMailLog.js';
-import { appName, cloudServerUrl, serverAppId, smtpenable, smtpsecure, useLocal } from './Utils.js';
+import { logMail, failInterruptedSends } from './swurvMailLog.js';
+import { sendSmtp, smtpOptions } from './smtpSend.js';
+import { appName, cloudServerUrl, serverAppId, smtpenable, useLocal } from './Utils.js';
 import { SSOAuth } from './auth/authadapter.js';
 import runDbMigrations from './migrationdb/index.js';
 import { validateSignedLocalUrl } from './cloud/parsefunction/getSignedUrl.js';
@@ -59,34 +60,17 @@ if (useLocal !== 'true') {
   });
 }
 
-let transporterMail;
 let mailgunClient;
 let mailgunDomain;
 let isMailAdapter = false;
 if (smtpenable) {
   try {
-    let transporterConfig = {
-      host: process.env.SMTP_HOST,
-      port: process.env.SMTP_PORT || 465,
-      secure: smtpsecure,
-    };
-
-    // ✅ Add auth only if BOTH username & password exist
-    const smtpUser = process.env.SMTP_USERNAME;
-    const smtpPass = process.env.SMTP_PASS;
-
-    if (smtpUser && smtpPass) {
-      transporterConfig.auth = {
-        user: process.env.SMTP_USERNAME ? process.env.SMTP_USERNAME : process.env.SMTP_USER_EMAIL,
-        pass: smtpPass,
-      };
-    }
-    transporterMail = createTransport(transporterConfig);
-    await transporterMail.verify();
+    // Right after a reboot the network may not be up yet. That must not switch off password-reset and
+    // verification emails until the next restart, so a failed check is only logged.
     isMailAdapter = true;
+    await createTransport(smtpOptions()).verify();
   } catch (err) {
-    isMailAdapter = false;
-    console.log(`Please provide valid SMTP credentials: ${err}`);
+    console.log(`Mail server check failed at startup: ${err}`);
   }
 } else if (process.env.MAILGUN_API_KEY) {
   try {
@@ -158,10 +142,13 @@ export const config = {
                 if (mailgunClient) {
                   const mailgunPayload = ApiPayloadConverter.mailgun(payload);
                   res = await mailgunClient.messages.create(mailgunDomain, mailgunPayload);
-                } else if (transporterMail) res = await transporterMail.sendMail(payload);
+                } else if (smtpenable) {
+                  await sendSmtp(payload, { source: 'system', archived: false });
+                  return;
+                }
                 await logMail({ source: 'system', messageParams: meta, result: res, archived: false });
               } catch (err) {
-                await logMail({ source: 'system', messageParams: meta, error: err, archived: false });
+                if (!smtpenable) await logMail({ source: 'system', messageParams: meta, error: err, archived: false });
                 throw err;
               }
             },
@@ -257,6 +244,7 @@ if (!process.env.TESTING) {
     // console.log('isWindows', isWindows);
     runDbMigrations();
     startSetSweep();
+    failInterruptedSends();
     const migrate = isWindows
       ? `set APPLICATION_ID=${serverAppId}&& set SERVER_URL=${cloudServerUrl}&& set MASTER_KEY=${process.env.MASTER_KEY}&& npx parse-dbtool migrate`
       : `APPLICATION_ID=${serverAppId} SERVER_URL=${cloudServerUrl} MASTER_KEY=${process.env.MASTER_KEY} npx parse-dbtool migrate`;

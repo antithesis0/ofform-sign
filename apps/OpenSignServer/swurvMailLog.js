@@ -40,9 +40,10 @@ function findDocId(html) {
   }
 }
 
-export async function logMail({ source, messageParams, result, error, docId, archived = true }) {
+// `entry` is the row of an earlier attempt, when there is one. Returns the saved row.
+export async function logMail({ source, messageParams, result, error, docId, archived = true, entry, retrying }) {
   try {
-    const entry = new Parse.Object('swurv_MailLog');
+    entry = entry || new Parse.Object('swurv_MailLog');
     entry.set('Source', source);
     entry.set('To', toList(messageParams?.to));
     entry.set('Cc', toList(messageParams?.cc));
@@ -51,7 +52,7 @@ export async function logMail({ source, messageParams, result, error, docId, arc
     entry.set('From', String(messageParams?.from || messageParams?.sender || ''));
     entry.set('DocumentId', docId || findDocId(messageParams?.html));
     entry.set('Archived', Boolean(archived && ARCHIVE_BCC));
-    entry.set('Status', error ? 'error' : 'sent');
+    entry.set('Status', retrying ? 'retrying' : error ? 'error' : 'sent');
     if (result) {
       entry.set('MessageId', String(result.messageId || result.id || ''));
       entry.set('ProviderResponse', String(result.response || result.status || result.message || ''));
@@ -59,9 +60,27 @@ export async function logMail({ source, messageParams, result, error, docId, arc
       if (result.rejected) entry.set('Rejected', toList(result.rejected));
     }
     if (error) entry.set('Error', String(error?.message || error));
+    else if (entry.get('Error')) entry.unset('Error');
     entry.setACL(new Parse.ACL()); // no public or user access; master key only
-    await entry.save(null, { useMasterKey: true });
+    return await entry.save(null, { useMasterKey: true });
   } catch (err) {
     console.log('swurv_MailLog write failed', err?.message || err);
+    return entry;
+  }
+}
+
+// Retries live in memory. At startup, mark the ones a restart cut off as failed, so the alert reports them.
+export async function failInterruptedSends() {
+  try {
+    const query = new Parse.Query('swurv_MailLog');
+    query.equalTo('Status', 'retrying');
+    query.limit(1000);
+    for (const row of await query.find({ useMasterKey: true })) {
+      row.set('Status', 'error');
+      row.set('Error', `The app restarted while retrying. ${row.get('Error') || ''}`.trim());
+      await row.save(null, { useMasterKey: true });
+    }
+  } catch (err) {
+    console.log('swurv_MailLog startup check failed', err?.message || err);
   }
 }

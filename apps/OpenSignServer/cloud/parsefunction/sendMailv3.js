@@ -1,42 +1,21 @@
 import { withArchiveBcc, logMail } from '../../swurvMailLog.js';
 import formData from 'form-data';
 import Mailgun from 'mailgun.js';
-import { appName, smtpenable, smtpsecure, updateMailCount } from '../../Utils.js';
-import { createTransport } from 'nodemailer';
+import { appName, smtpenable, updateMailCount } from '../../Utils.js';
+import { sendSmtp } from '../../smtpSend.js';
 async function sendMailProvider(req) {
   const app = appName;
   const extUserId = req.params?.extUserId || '';
   const reportMsg = '';
 
   const mailgunApiKey = process.env.MAILGUN_API_KEY;
-  let transporterSMTP;
   try {
     let mailgunClient;
     let mailgunDomain;
-    if (smtpenable) {
-      let transporterConfig = {
-        host: process.env.SMTP_HOST,
-        port: process.env.SMTP_PORT || 465,
-        secure: smtpsecure,
-      };
-
-      // ✅ Add auth only if BOTH username & password exist
-      const smtpUser = process.env.SMTP_USERNAME;
-      const smtpPass = process.env.SMTP_PASS;
-
-      if (smtpUser && smtpPass) {
-        transporterConfig.auth = {
-          user: process.env.SMTP_USERNAME ? process.env.SMTP_USERNAME : process.env.SMTP_USER_EMAIL,
-          pass: smtpPass,
-        };
-      }
-      transporterSMTP = createTransport(transporterConfig);
-    } else {
-      if (mailgunApiKey) {
-        const mailgun = new Mailgun(formData);
-        mailgunClient = mailgun.client({ username: 'api', key: mailgunApiKey });
-        mailgunDomain = process.env.MAILGUN_DOMAIN;
-      }
+    if (!smtpenable && mailgunApiKey) {
+      const mailgun = new Mailgun(formData);
+      mailgunClient = mailgun.client({ username: 'api', key: mailgunApiKey });
+      mailgunDomain = process.env.MAILGUN_DOMAIN;
     }
 
     const from = req.params.from || '';
@@ -53,10 +32,8 @@ async function sendMailProvider(req) {
       replyTo: replyto ? replyto : undefined,
     });
 
-    if (transporterSMTP) {
-      const res = await transporterSMTP.sendMail(messageParams);
-      await logMail({ source: 'sendmailv3', messageParams, result: res });
-      console.log('smtp transporter res: ', res?.response);
+    if (smtpenable) {
+      const res = await sendSmtp(messageParams, { source: 'sendmailv3' });
       if (!res.err) {
         if (extUserId) {
           await updateMailCount(extUserId);
@@ -80,13 +57,10 @@ async function sendMailProvider(req) {
     }
   } catch (err) {
     console.log(`sendmailv3 Error: ${err}`);
-    await logMail({ source: 'sendmailv3', messageParams: { to: req.params?.recipient, subject: req.params?.subject, html: req.params?.html }, error: err });
+    // sendSmtp has already logged its own failures.
+    if (!smtpenable) await logMail({ source: 'sendmailv3', messageParams: { to: req.params?.recipient, subject: req.params?.subject, html: req.params?.html }, error: err });
     if (err) {
       return { status: 'error' };
-    }
-  } finally {
-    if (transporterSMTP) {
-      transporterSMTP?.close?.();
     }
   }
 }

@@ -49,6 +49,8 @@ COPY apps/OpenSignServer/cloud/parsefunction/getReport.js  ./cloud/parsefunction
 # Archive BCC + swurv_MailLog send history (swurvMailLog.js). index.js carries the
 # system-mail logging hook; the three send functions above carry the BCC + log.
 COPY apps/OpenSignServer/swurvMailLog.js ./swurvMailLog.js
+# Retries when the mail server cannot be reached (smtpSend.js).
+COPY apps/OpenSignServer/smtpSend.js     ./smtpSend.js
 COPY apps/OpenSignServer/index.js        ./index.js
 
 # ofform rebrand: the completion certificate's logo and the signature's name/contact.

@@ -5,7 +5,7 @@
 // signed or declined. If the set is never finished, the signed documents are sent once the last one expires.
 //
 // Everything runs through one queue and SetMailedAt is saved before sending, so a document is never emailed
-// twice. A failed send is not retried here: mail-failure-alert.sh reports it.
+// twice. Retries are in smtpSend.js; mail-failure-alert.sh reports a send that fails for good.
 import { appName } from './Utils.js';
 import { swurvEmailShell } from './swurvEmail.js';
 import { documentLinks, LINK_DAYS } from './documentLinks.js';
@@ -119,7 +119,8 @@ async function sendSet(setId) {
       return mark;
     });
     await Parse.Object.saveAll(marks, { useMasterKey: true });
-    await sendMailWithAttachment(email);
+    // Not awaited: a retry can take 20 minutes and must not hold up other sets. It logs its own failures.
+    sendMailWithAttachment({ ...email, patient: true });
   }
 }
 

@@ -290,6 +290,7 @@ async function sendCompletedMail(obj) {
   const params = {
     extUserId: sender.objectId,
     docId: doc.objectId,
+    patient: true,
     text: `All parties have signed "${pdfName}".\n\n${linksText}`,
     from: doc?.SenderName || TenantAppName,
     replyto: doc?.SenderMail || doc?.ExtUserPtr?.Email || '',
@@ -391,7 +392,7 @@ async function processPdf(_resDoc, PdfBuffer, reason) {
  * @param pdfFile base64 of pdfFile which you want sign
  * @returns if success {status, data} else {status, message}
  */
-async function PDF(req) {
+async function signDocument(req) {
   const docId = req.params.docId;
   const randomNumber = Math.floor(Math.random() * 5000);
   const pfxname = `keystore_${randomNumber}.pfx`;
@@ -455,6 +456,16 @@ async function PDF(req) {
           );
         }
       }
+    }
+    // A second Finish from the same signer (another tab, a repeated request) keeps the first signature.
+    const alreadySigned =
+      reqUserId &&
+      _resDoc.SignedUrl &&
+      _resDoc.AuditTrail?.some(
+        x => x?.UserPtr?.objectId === signUser?.objectId && x.Activity === auditActivity
+      );
+    if (alreadySigned) {
+      return { status: 'success', data: _resDoc.SignedUrl };
     }
     const username = signUser.Name;
     const userEmail = signUser.Email;
@@ -585,5 +596,18 @@ async function PDF(req) {
     unlinkFile(pfxname);
     throw err;
   }
+}
+
+// Two Finish requests at the same moment (a double tap) share one signing, so there is one file and one email.
+const signing = new Map();
+async function PDF(req) {
+  const key = [req.params.docId, req.params.userId, req.user?.id].join('/');
+  if (!signing.has(key)) {
+    signing.set(
+      key,
+      signDocument(req).finally(() => signing.delete(key))
+    );
+  }
+  return signing.get(key);
 }
 export default PDF;

@@ -1,8 +1,8 @@
 import { withArchiveBcc, logMail } from '../../swurvMailLog.js';
 import formData from 'form-data';
 import Mailgun from 'mailgun.js';
-import { appName, smtpenable, smtpsecure, updateMailCount } from '../../Utils.js';
-import { createTransport } from 'nodemailer';
+import { appName, smtpenable, updateMailCount } from '../../Utils.js';
+import { sendSmtp } from '../../smtpSend.js';
 
 async function sendMailProvider(params) {
   const app = appName;
@@ -10,34 +10,13 @@ async function sendMailProvider(params) {
   const reportMsg = '';
 
   const mailgunApiKey = process.env.MAILGUN_API_KEY;
-  let transporterSMTP;
   try {
     let mailgunClient;
     let mailgunDomain;
-    if (smtpenable) {
-      let transporterConfig = {
-        host: process.env.SMTP_HOST,
-        port: process.env.SMTP_PORT || 465,
-        secure: smtpsecure,
-      };
-
-      // ✅ Add auth only if BOTH username & password exist
-      const smtpUser = process.env.SMTP_USERNAME;
-      const smtpPass = process.env.SMTP_PASS;
-
-      if (smtpUser && smtpPass) {
-        transporterConfig.auth = {
-          user: process.env.SMTP_USERNAME ? process.env.SMTP_USERNAME : process.env.SMTP_USER_EMAIL,
-          pass: smtpPass,
-        };
-      }
-      transporterSMTP = createTransport(transporterConfig);
-    } else {
-      if (mailgunApiKey) {
-        const mailgun = new Mailgun(formData);
-        mailgunClient = mailgun.client({ username: 'api', key: mailgunApiKey });
-        mailgunDomain = process.env.MAILGUN_DOMAIN;
-      }
+    if (!smtpenable && mailgunApiKey) {
+      const mailgun = new Mailgun(formData);
+      mailgunClient = mailgun.client({ username: 'api', key: mailgunApiKey });
+      mailgunDomain = process.env.MAILGUN_DOMAIN;
     }
     const from = params.from || '';
     const mailsender = smtpenable ? process.env.SMTP_USER_EMAIL : process.env.MAILGUN_SENDER;
@@ -53,10 +32,8 @@ async function sendMailProvider(params) {
       replyTo: replyto ? replyto : undefined,
     });
 
-    if (transporterSMTP) {
-      const res = await transporterSMTP.sendMail(messageParams);
-      await logMail({ source: 'sendMailWithAttachment', messageParams, result: res, docId: params?.docId });
-      console.log('smtp transporter res: ', res?.response);
+    if (smtpenable) {
+      const res = await sendSmtp(messageParams, { source: 'sendMailWithAttachment', docId: params?.docId, patient: params?.patient });
       if (!res.err) {
         if (extUserId) {
           await updateMailCount(extUserId);
@@ -80,13 +57,10 @@ async function sendMailProvider(params) {
     }
   } catch (err) {
     console.log(`sendMailWithAttachment Error: ${err}`);
-    await logMail({ source: 'sendMailWithAttachment', messageParams: { to: params?.recipient, subject: params?.subject }, error: err, docId: params?.docId });
+    // sendSmtp has already logged its own failures.
+    if (!smtpenable) await logMail({ source: 'sendMailWithAttachment', messageParams: { to: params?.recipient, subject: params?.subject }, error: err, docId: params?.docId });
     if (err) {
       return { status: 'error' };
-    }
-  } finally {
-    if (transporterSMTP) {
-      transporterSMTP?.close?.();
     }
   }
 }
